@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MVP 未声明暗色适配：显式关闭 forceDark，保证系统暗色下不出现不可读内容（设计规范 §3.1.4-6 / 门禁 12.4-6） -->
+    <style name="Theme.PluginOS" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:statusBarColor">#F6F6F3</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#F6F6F3</item>
+    </style>
+</resources>

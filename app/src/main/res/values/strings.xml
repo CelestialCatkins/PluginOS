@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PluginOS</string>
+    <string name="keepalive_notification_title">PluginOS 正在保活</string>
+    <string name="keepalive_notification_body">插件运行环境维持中，关闭可能导致插件运行不稳定</string>
+</resources>

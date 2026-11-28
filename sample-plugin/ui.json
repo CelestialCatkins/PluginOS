@@ -1,0 +1,10 @@
+{
+  "id": "root",
+  "target": "Column",
+  "state": {},
+  "children": [
+    { "id": "txt_title", "target": "Text", "state": { "text": "示例插件：离线运行" }, "children": [] },
+    { "id": "txt_status", "target": "Text", "state": { "text": "等待交互" }, "children": [] },
+    { "id": "btn_click", "target": "Button", "state": { "text": "点我", "enabled": true }, "children": [] }
+  ]
+}

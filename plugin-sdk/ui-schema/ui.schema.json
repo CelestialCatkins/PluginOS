@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PluginOS UI 指令与状态树",
+  "definitions": {
+    "target": {
+      "enum": ["Container", "Row", "Column", "Text", "Button", "Input",
+               "Image", "List", "Switch", "Slider", "Progress"]
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "target"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "target": { "$ref": "#/definitions/target" },
+        "state": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "enabled": { "type": "boolean" },
+            "visible": { "type": "boolean" },
+            "value": {},
+            "checked": { "type": "boolean" },
+            "items": { "type": "array", "items": { "type": "string" } },
+            "alt": { "type": "string" },
+            "parentId": { "type": "string" },
+            "style": { "type": "object" }
+          }
+        },
+        "children": { "type": "array", "items": { "$ref": "#/definitions/node" } }
+      }
+    },
+    "op": {
+      "type": "object",
+      "required": ["id", "action"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "action": { "enum": ["create", "update", "remove"] },
+        "target": { "$ref": "#/definitions/target" },
+        "state": { "type": "object" }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["mode", "ops"],
+      "properties": {
+        "mode": { "const": "diff" },
+        "ops": { "type": "array", "items": { "$ref": "#/definitions/op" }, "minItems": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["mode", "tree"],
+      "properties": {
+        "mode": { "const": "full" },
+        "tree": { "$ref": "#/definitions/node" }
+      }
+    }
+  ]
+}

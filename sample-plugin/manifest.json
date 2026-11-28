@@ -1,0 +1,9 @@
+{
+  "id": "com.example.demo",
+  "name": "示例插件",
+  "version": "1.0.0",
+  "entry": "plugin.wasm",
+  "minHostVersion": "1.0.0",
+  "capabilities": ["storage.local.read", "storage.local.write"],
+  "ui": "ui.json"
+}
