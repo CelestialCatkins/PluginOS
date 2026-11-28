@@ -28,7 +28,12 @@ jobs:
         run: yes | sdkmanager --licenses > /dev/null || true
 
       - name: Install SDK platform 34
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID SDK: $SDK_ROOT"
+          SDKMANAGER="$(find "$SDK_ROOT" -maxdepth 4 -name sdkmanager -type f | head -n 1)"
+          echo "sdkmanager: $SDKMANAGER"
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
