@@ -62,9 +62,6 @@ import com.pluginos.host.ui.components.StatusBadge
 import com.pluginos.host.ui.components.BadgeKind
 import com.pluginos.host.ui.theme.PluginOsTokens
 import kotlin.math.roundToInt
-
-private val T = PluginOsTokens
-
 /**
  * 工作台 / 项目画板（《界面设计》§4.2）：
  * 顶部项目名 + 状态条（≤56dp）；中部自由拖拽卡片；右下主操作「添加插件」；
@@ -88,7 +85,7 @@ fun WorkbenchScreen(
     var menuExpanded by remember { mutableStateOf(false) }
 
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().padding(horizontal = T.Space.s4)) {
+        Column(Modifier.fillMaxSize().padding(horizontal = PluginOsTokens.Space.s4)) {
             // 顶部：项目名 + 状态条，高度 ≤56dp
             Row(
                 Modifier.fillMaxWidth().heightIn(max = 56.dp),
@@ -96,8 +93,8 @@ fun WorkbenchScreen(
             ) {
                 Box {
                     Row(
-                        Modifier.heightIn(min = T.minTouchTarget).pointerInput(Unit) { }
-                            .padding(vertical = T.Space.s2),
+                        Modifier.heightIn(min = PluginOsTokens.minTouchTarget).pointerInput(Unit) { }
+                            .padding(vertical = PluginOsTokens.Space.s2),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -128,8 +125,8 @@ fun WorkbenchScreen(
             // 状态条：保活 / 异常，点击进入运行状态
             val errorCount = plugins.count { it.status == PluginStatus.ERROR || it.status == PluginStatus.REVOKED }
             Row(
-                Modifier.fillMaxWidth().heightIn(min = T.minTouchTarget)
-                    .padding(vertical = T.Space.s1),
+                Modifier.fillMaxWidth().heightIn(min = PluginOsTokens.minTouchTarget)
+                    .padding(vertical = PluginOsTokens.Space.s1),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (errorCount == 0) {
@@ -141,7 +138,7 @@ fun WorkbenchScreen(
                 PoTextButton("运行状态", onOpenRuntime)
             }
 
-            Spacer(Modifier.height(T.Space.s3))
+            Spacer(Modifier.height(PluginOsTokens.Space.s3))
 
             when {
                 project == null -> EmptyState(
@@ -166,9 +163,9 @@ fun WorkbenchScreen(
         if (project != null) {
             ExtendedFloatingActionButton(
                 onClick = { showPicker = true },
-                modifier = Modifier.align(Alignment.BottomEnd).padding(T.Space.s4),
-                containerColor = T.Colors.brand,
-                contentColor = T.Colors.brandTextOn,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(PluginOsTokens.Space.s4),
+                containerColor = PluginOsTokens.Colors.brand,
+                contentColor = PluginOsTokens.Colors.brandTextOn,
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
                 text = { Text("添加插件", style = MaterialTheme.typography.labelMedium) }
             )
@@ -185,11 +182,11 @@ fun WorkbenchScreen(
     if (showPicker && project != null) {
         ModalBottomSheet(
             onDismissRequest = { showPicker = false },
-            containerColor = T.Colors.bgSurface
+            containerColor = PluginOsTokens.Colors.bgSurface
         ) {
-            Column(Modifier.padding(T.Space.s4).verticalScroll(rememberScrollState())) {
+            Column(Modifier.padding(PluginOsTokens.Space.s4).verticalScroll(rememberScrollState())) {
                 Text("添加插件到画板", style = MaterialTheme.typography.titleLarge)
-                Spacer(Modifier.height(T.Space.s3))
+                Spacer(Modifier.height(PluginOsTokens.Space.s3))
                 val candidates = plugins.filter { p ->
                     p.enabled && project.cards.none { it.pluginId == p.id }
                 }
@@ -197,9 +194,9 @@ fun WorkbenchScreen(
                     Text(
                         if (plugins.isEmpty()) "还没有插件，先去导入一个。" else "可用插件都已在画板上。",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = T.Colors.textSecondary
+                        color = PluginOsTokens.Colors.textSecondary
                     )
-                    Spacer(Modifier.height(T.Space.s3))
+                    Spacer(Modifier.height(PluginOsTokens.Space.s3))
                     PoPrimaryButton("导入插件", { showPicker = false; onImportPlugin() })
                 } else {
                     candidates.forEach { p ->
@@ -211,11 +208,11 @@ fun WorkbenchScreen(
                                 showPicker = false
                                 core.messages.tryEmit("已添加 ${p.name}")
                             },
-                            modifier = Modifier.padding(bottom = T.Space.s3)
+                            modifier = Modifier.padding(bottom = PluginOsTokens.Space.s3)
                         )
                     }
                 }
-                Spacer(Modifier.height(T.Space.s5))
+                Spacer(Modifier.height(PluginOsTokens.Space.s5))
             }
         }
     }
@@ -295,7 +292,7 @@ private fun CanvasCard(
             footer = {
                 Column {
                     PluginUiTree(tree, onEvent = { core.sendEvent(plugin.id, it) })
-                    Spacer(Modifier.height(T.Space.s2))
+                    Spacer(Modifier.height(PluginOsTokens.Space.s2))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (!core.isRunning(plugin.id) && plugin.enabled) {
                             PoSecondaryButton("运行", { core.runPlugin(plugin.id) })
@@ -305,7 +302,7 @@ private fun CanvasCard(
                             Icon(
                                 Icons.Default.Close,
                                 contentDescription = "从画板移除 ${plugin.name}",
-                                tint = T.Colors.textSecondary
+                                tint = PluginOsTokens.Colors.textSecondary
                             )
                         }
                     }
@@ -335,7 +332,7 @@ private fun CreateProjectDialog(onCreate: (String) -> Unit, onDismiss: () -> Uni
     var error by remember { mutableStateOf<String?>(null) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = T.Colors.bgSurface,
+        containerColor = PluginOsTokens.Colors.bgSurface,
         title = { Text("新建项目", style = MaterialTheme.typography.titleLarge) },
         text = {
             LabeledTextField(

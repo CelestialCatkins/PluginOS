@@ -30,9 +30,6 @@ import com.pluginos.host.ui.components.PoPrimaryButton
 import com.pluginos.host.ui.components.SectionHeader
 import com.pluginos.host.ui.theme.PluginOsTokens
 import com.pluginos.shared.capability.Capability
-
-private val T = PluginOsTokens
-
 /**
  * 权限中心（《界面设计》§4.4）：
  * 按插件分组；开关旁必须有文字标签；吊销提示 + 重新授权；
@@ -45,27 +42,27 @@ fun PermissionsScreen(core: HostCore) {
     var revokeTarget by remember { mutableStateOf<String?>(null) }
 
     Column(
-        Modifier.fillMaxSize().padding(horizontal = T.Space.s4).verticalScroll(rememberScrollState())
+        Modifier.fillMaxSize().padding(horizontal = PluginOsTokens.Space.s4).verticalScroll(rememberScrollState())
     ) {
         Text(
             "权限中心",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(vertical = T.Space.s3)
+            modifier = Modifier.padding(vertical = PluginOsTokens.Space.s3)
         )
         Text(
             "显式申请 + 白名单授权 + 随时吊销。关闭开关后插件立即失去对应能力。",
             style = MaterialTheme.typography.bodySmall,
-            color = T.Colors.textSecondary
+            color = PluginOsTokens.Colors.textSecondary
         )
-        Spacer(Modifier.height(T.Space.s4))
+        Spacer(Modifier.height(PluginOsTokens.Space.s4))
 
         if (plugins.isEmpty()) {
             Text(
                 "暂无可管理的插件。先在「插件」页导入插件，这里会按插件列出能力开关。",
                 style = MaterialTheme.typography.bodyMedium,
-                color = T.Colors.textSecondary,
-                modifier = Modifier.padding(vertical = T.Space.s5)
+                color = PluginOsTokens.Colors.textSecondary,
+                modifier = Modifier.padding(vertical = PluginOsTokens.Space.s5)
             )
         }
 
@@ -76,21 +73,21 @@ fun PermissionsScreen(core: HostCore) {
             if (revoked) {
                 Row(
                     Modifier.fillMaxWidth()
-                        .background(T.Colors.errorSoft, RoundedCornerShape(T.Radius.sm))
-                        .padding(T.Space.s3),
+                        .background(PluginOsTokens.Colors.errorSoft, RoundedCornerShape(PluginOsTokens.Radius.sm))
+                        .padding(PluginOsTokens.Space.s3),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(
                             "Token 已吊销",
                             style = MaterialTheme.typography.bodyLarge,
-                            color = T.Colors.error,
+                            color = PluginOsTokens.Colors.error,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
                             core.tokens.revokeReason(plugin.id) ?: "用户手动吊销",
                             style = MaterialTheme.typography.bodySmall,
-                            color = T.Colors.error
+                            color = PluginOsTokens.Colors.error
                         )
                     }
                     PoPrimaryButton("重新授权", {
@@ -99,14 +96,14 @@ fun PermissionsScreen(core: HostCore) {
                         core.messages.tryEmit("已重新签发 ${plugin.name} 的 token")
                     })
                 }
-                Spacer(Modifier.height(T.Space.s2))
+                Spacer(Modifier.height(PluginOsTokens.Space.s2))
             }
 
             if (plugin.capabilities.isEmpty()) {
                 Text(
                     "未声明能力",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = T.Colors.textSecondary
+                    color = PluginOsTokens.Colors.textSecondary
                 )
             }
             plugin.capabilities.forEach { capId ->
@@ -126,11 +123,11 @@ fun PermissionsScreen(core: HostCore) {
             }
 
             // 高风险：单独分组置底
-            Spacer(Modifier.height(T.Space.s3))
+            Spacer(Modifier.height(PluginOsTokens.Space.s3))
             if (!revoked) {
                 PoDangerButton("吊销 ${plugin.name} 的 Token", { revokeTarget = plugin.id })
             }
-            Spacer(Modifier.height(T.Space.s5))
+            Spacer(Modifier.height(PluginOsTokens.Space.s5))
         }
 
         // 鉴权失败记录：时间倒序，说明原因与下一步
@@ -138,7 +135,7 @@ fun PermissionsScreen(core: HostCore) {
             SectionHeader("鉴权失败记录")
             auditEntries.take(30).forEach { f ->
                 val name = plugins.firstOrNull { it.id == f.pluginId }?.name ?: f.pluginId
-                Column(Modifier.padding(vertical = T.Space.s1)) {
+                Column(Modifier.padding(vertical = PluginOsTokens.Space.s1)) {
                     Text(
                         "${formatTime(f.time)} · $name · ${f.reason}",
                         style = MaterialTheme.typography.bodyMedium
@@ -146,11 +143,11 @@ fun PermissionsScreen(core: HostCore) {
                     Text(
                         "下一步：到对应插件检查能力声明与授权；连续 3 次失败会自动吊销 token",
                         style = MaterialTheme.typography.bodySmall,
-                        color = T.Colors.textSecondary
+                        color = PluginOsTokens.Colors.textSecondary
                     )
                 }
             }
-            Spacer(Modifier.height(T.Space.s6))
+            Spacer(Modifier.height(PluginOsTokens.Space.s6))
         }
     }
 

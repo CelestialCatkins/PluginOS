@@ -39,7 +39,6 @@ import com.pluginos.host.ui.theme.PluginOsTokens
  */
 @Composable
 fun AppRoot(core: HostCore) {
-    val T = PluginOsTokens
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var showRuntime by rememberSaveable { mutableStateOf(false) }
     var detailPluginId by remember { mutableStateOf<String?>(null) }
@@ -54,11 +53,11 @@ fun AppRoot(core: HostCore) {
     }
 
     Scaffold(
-        containerColor = T.Colors.bgCanvas,
+        containerColor = PluginOsTokens.Colors.bgCanvas,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (!showRuntime) {
-                NavigationBar(containerColor = T.Colors.bgSurface) {
+                NavigationBar(containerColor = PluginOsTokens.Colors.bgSurface) {
                     val items = listOf(
                         Triple("工作台", Icons.Default.Home, 0),
                         Triple("插件", Icons.Default.Build, 1),
@@ -71,11 +70,11 @@ fun AppRoot(core: HostCore) {
                             icon = { Icon(icon, contentDescription = label) },
                             label = { Text(label, style = MaterialTheme.typography.labelMedium) },
                             colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = T.Colors.brand,
-                                selectedTextColor = T.Colors.brand,
-                                indicatorColor = T.Colors.brandSoft,
-                                unselectedIconColor = T.Colors.textSecondary,
-                                unselectedTextColor = T.Colors.textSecondary
+                                selectedIconColor = PluginOsTokens.Colors.brand,
+                                selectedTextColor = PluginOsTokens.Colors.brand,
+                                indicatorColor = PluginOsTokens.Colors.brandSoft,
+                                unselectedIconColor = PluginOsTokens.Colors.textSecondary,
+                                unselectedTextColor = PluginOsTokens.Colors.textSecondary
                             )
                         )
                     }

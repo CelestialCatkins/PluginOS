@@ -44,24 +44,22 @@ fun AtomicNodeView(
     val state = node.optJSONObject("state") ?: JSONObject()
     if (state.optBoolean("visible", true).not()) return
     val id = node.optString("id")
-    val T = PluginOsTokens
-
     when (node.optString("target")) {
         "Container", "Column" -> Column(
-            modifier = modifier.padding(T.Space.s1),
-            verticalArrangement = Arrangement.spacedBy(T.Space.s2)
+            modifier = modifier.padding(PluginOsTokens.Space.s1),
+            verticalArrangement = Arrangement.spacedBy(PluginOsTokens.Space.s2)
         ) { Children(node, onEvent) }
 
         "Row" -> Row(
-            modifier = modifier.padding(T.Space.s1),
-            horizontalArrangement = Arrangement.spacedBy(T.Space.s2),
+            modifier = modifier.padding(PluginOsTokens.Space.s1),
+            horizontalArrangement = Arrangement.spacedBy(PluginOsTokens.Space.s2),
             verticalAlignment = Alignment.CenterVertically
         ) { Children(node, onEvent) }
 
         "Text" -> Text(
             text = state.optString("text", ""),
             style = MaterialTheme.typography.bodyMedium,
-            color = T.Colors.textPrimary,
+            color = PluginOsTokens.Colors.textPrimary,
             maxLines = 6,
             overflow = TextOverflow.Ellipsis,
             modifier = modifier
@@ -70,10 +68,10 @@ fun AtomicNodeView(
         "Button" -> Button(
             onClick = { onEvent(id) },
             enabled = state.optBoolean("enabled", true),
-            modifier = modifier.heightIn(min = T.minTouchTarget),
+            modifier = modifier.heightIn(min = PluginOsTokens.minTouchTarget),
             colors = ButtonDefaults.buttonColors(
-                containerColor = T.Colors.brand,
-                contentColor = T.Colors.brandTextOn
+                containerColor = PluginOsTokens.Colors.brand,
+                contentColor = PluginOsTokens.Colors.brandTextOn
             )
         ) {
             Text(state.optString("text", "按钮"), style = MaterialTheme.typography.labelMedium)
@@ -84,7 +82,7 @@ fun AtomicNodeView(
             onValueChange = { onEvent(id) },
             label = { Text(state.optString("label", "输入")) },
             enabled = state.optBoolean("enabled", true),
-            modifier = modifier.fillMaxWidth().heightIn(min = T.minTouchTarget)
+            modifier = modifier.fillMaxWidth().heightIn(min = PluginOsTokens.minTouchTarget)
         )
 
         "Switch" -> Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
@@ -92,14 +90,14 @@ fun AtomicNodeView(
                 checked = state.optBoolean("checked", false),
                 onCheckedChange = { onEvent(id) },
                 enabled = state.optBoolean("enabled", true),
-                colors = SwitchDefaults.colors(checkedTrackColor = T.Colors.brand)
+                colors = SwitchDefaults.colors(checkedTrackColor = PluginOsTokens.Colors.brand)
             )
-            Spacer(Modifier.width(T.Space.s2))
+            Spacer(Modifier.width(PluginOsTokens.Space.s2))
             // 开关旁必须有文字标签（门禁 12.2-2⑥）
             Text(
                 state.optString("text", "开关"),
                 style = MaterialTheme.typography.bodyMedium,
-                color = T.Colors.textPrimary
+                color = PluginOsTokens.Colors.textPrimary
             )
         }
 
@@ -107,7 +105,7 @@ fun AtomicNodeView(
             Text(
                 state.optString("text", "调节"),
                 style = MaterialTheme.typography.bodySmall,
-                color = T.Colors.textSecondary
+                color = PluginOsTokens.Colors.textSecondary
             )
             Slider(
                 value = state.optDouble("value", 0.0).toFloat().coerceIn(0f, 1f),
@@ -120,19 +118,19 @@ fun AtomicNodeView(
             Text(
                 state.optString("text", "进度"),
                 style = MaterialTheme.typography.bodySmall,
-                color = T.Colors.textSecondary
+                color = PluginOsTokens.Colors.textSecondary
             )
             LinearProgressIndicator(
                 progress = { state.optDouble("value", 0.0).toFloat().coerceIn(0f, 1f) },
                 modifier = Modifier.fillMaxWidth(),
-                color = T.Colors.brand,
-                trackColor = T.Colors.bgSubtle
+                color = PluginOsTokens.Colors.brand,
+                trackColor = PluginOsTokens.Colors.bgSubtle
             )
         }
 
         "List" -> Column(
             modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(T.Space.s1)
+            verticalArrangement = Arrangement.spacedBy(PluginOsTokens.Space.s1)
         ) {
             val items = state.optJSONArray("items")
             if (items != null) {
@@ -140,7 +138,7 @@ fun AtomicNodeView(
                     Text(
                         "· " + items.optString(i, ""),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = T.Colors.textPrimary,
+                        color = PluginOsTokens.Colors.textPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -151,14 +149,14 @@ fun AtomicNodeView(
         "Image" -> Icon(
             painter = painterResource(R.drawable.ic_logo),
             contentDescription = state.optString("alt", "插件图片"),
-            tint = T.Colors.textSecondary,
+            tint = PluginOsTokens.Colors.textSecondary,
             modifier = modifier.size(40.dp)
         )
 
         else -> Text(
             "未知组件：${node.optString("target")}",
             style = MaterialTheme.typography.bodySmall,
-            color = T.Colors.warning,
+            color = PluginOsTokens.Colors.warning,
             modifier = modifier
         )
     }

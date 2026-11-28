@@ -32,9 +32,6 @@ import com.pluginos.host.pluginmanager.InstalledPlugin
 import com.pluginos.host.pluginmanager.PluginStatus
 import com.pluginos.host.ui.theme.PluginOsTokens
 import com.pluginos.shared.capability.Capability
-
-private val T = PluginOsTokens
-
 fun PluginStatus.badge(): Pair<String, BadgeKind> = when (this) {
     PluginStatus.RUNNING -> "运行中" to BadgeKind.SUCCESS
     PluginStatus.DISABLED -> "已禁用" to BadgeKind.NEUTRAL
@@ -58,27 +55,27 @@ fun PluginCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = T.minTouchTarget)
+            .heightIn(min = PluginOsTokens.minTouchTarget)
             .clickable(onClick = onClick)
             .semantics { contentDescription = "插件 ${plugin.name}，点击查看详情" },
-        shape = RoundedCornerShape(T.Radius.md),
-        colors = CardDefaults.cardColors(containerColor = T.Colors.bgSurface),
-        elevation = CardDefaults.cardElevation(defaultElevation = T.Elevation.e1)
+        shape = RoundedCornerShape(PluginOsTokens.Radius.md),
+        colors = CardDefaults.cardColors(containerColor = PluginOsTokens.Colors.bgSurface),
+        elevation = CardDefaults.cardElevation(defaultElevation = PluginOsTokens.Elevation.e1)
     ) {
-        Column(Modifier.padding(T.Space.s4)) {
+        Column(Modifier.padding(PluginOsTokens.Space.s4)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    Modifier.size(40.dp).background(T.Colors.brandSoft, RoundedCornerShape(T.Radius.sm)),
+                    Modifier.size(40.dp).background(PluginOsTokens.Colors.brandSoft, RoundedCornerShape(PluginOsTokens.Radius.sm)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_logo),
                         contentDescription = null, // 装饰图标，名称已由文本承担
-                        tint = T.Colors.brand,
+                        tint = PluginOsTokens.Colors.brand,
                         modifier = Modifier.size(24.dp)
                     )
                 }
-                Spacer(Modifier.width(T.Space.s3))
+                Spacer(Modifier.width(PluginOsTokens.Space.s3))
                 Column(Modifier.weight(1f)) {
                     Text(
                         plugin.name,
@@ -90,34 +87,34 @@ fun PluginCard(
                     Text(
                         "v${plugin.version}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = T.Colors.textSecondary
+                        color = PluginOsTokens.Colors.textSecondary
                     )
                 }
-                Spacer(Modifier.width(T.Space.s2))
+                Spacer(Modifier.width(PluginOsTokens.Space.s2))
                 val (label, kind) = plugin.status.badge()
                 StatusBadge(label, kind)
             }
-            Spacer(Modifier.height(T.Space.s2))
+            Spacer(Modifier.height(PluginOsTokens.Space.s2))
             Text(
                 plugin.capabilities.map { Capability.fromId(it)?.label ?: it }
                     .joinToString(" · ").ifEmpty { "未声明能力" },
                 style = MaterialTheme.typography.bodySmall,
-                color = T.Colors.textSecondary,
+                color = PluginOsTokens.Colors.textSecondary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             if (plugin.statusDetail.isNotEmpty()) {
-                Spacer(Modifier.height(T.Space.s2))
+                Spacer(Modifier.height(PluginOsTokens.Space.s2))
                 Text(
                     plugin.statusDetail,
                     style = MaterialTheme.typography.bodySmall,
-                    color = T.Colors.error,
+                    color = PluginOsTokens.Colors.error,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
             if (footer != null) {
-                Spacer(Modifier.height(T.Space.s3))
+                Spacer(Modifier.height(PluginOsTokens.Space.s3))
                 footer()
             }
         }

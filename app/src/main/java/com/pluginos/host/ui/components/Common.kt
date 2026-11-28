@@ -33,9 +33,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pluginos.host.ui.theme.PluginOsTokens
-
-private val T = PluginOsTokens
-
 /** 主按钮：每屏至多一个主操作；提交中禁用 + loading 防重复提交（门禁 12.2-3⑤）。 */
 @Composable
 fun PoPrimaryButton(
@@ -47,22 +44,22 @@ fun PoPrimaryButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = T.minTouchTarget),
+        modifier = modifier.heightIn(min = PluginOsTokens.minTouchTarget),
         enabled = enabled && !loading,
-        shape = RoundedCornerShape(T.Radius.sm),
+        shape = RoundedCornerShape(PluginOsTokens.Radius.sm),
         colors = ButtonDefaults.buttonColors(
-            containerColor = T.Colors.brand,
-            contentColor = T.Colors.brandTextOn,
-            disabledContainerColor = T.Colors.brand.copy(alpha = T.disabledAlpha),
-            disabledContentColor = T.Colors.brandTextOn
+            containerColor = PluginOsTokens.Colors.brand,
+            contentColor = PluginOsTokens.Colors.brandTextOn,
+            disabledContainerColor = PluginOsTokens.Colors.brand.copy(alpha = PluginOsTokens.disabledAlpha),
+            disabledContentColor = PluginOsTokens.Colors.brandTextOn
         )
     ) {
         if (loading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp).semantics { contentDescription = "处理中" },
-                color = T.Colors.brandTextOn, strokeWidth = 2.dp
+                color = PluginOsTokens.Colors.brandTextOn, strokeWidth = 2.dp
             )
-            Spacer(Modifier.width(T.Space.s2))
+            Spacer(Modifier.width(PluginOsTokens.Space.s2))
             Text("处理中", style = MaterialTheme.typography.labelMedium)
         } else {
             Text(text, style = MaterialTheme.typography.labelMedium)
@@ -80,10 +77,10 @@ fun PoSecondaryButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = T.minTouchTarget),
+        modifier = modifier.heightIn(min = PluginOsTokens.minTouchTarget),
         enabled = enabled,
-        shape = RoundedCornerShape(T.Radius.sm),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = T.Colors.textPrimary)
+        shape = RoundedCornerShape(PluginOsTokens.Radius.sm),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = PluginOsTokens.Colors.textPrimary)
     ) {
         Text(text, style = MaterialTheme.typography.labelMedium)
     }
@@ -99,12 +96,12 @@ fun PoDangerButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = T.minTouchTarget),
+        modifier = modifier.heightIn(min = PluginOsTokens.minTouchTarget),
         enabled = enabled,
-        shape = RoundedCornerShape(T.Radius.sm),
+        shape = RoundedCornerShape(PluginOsTokens.Radius.sm),
         colors = ButtonDefaults.buttonColors(
-            containerColor = T.Colors.error,
-            contentColor = T.Colors.textInverse
+            containerColor = PluginOsTokens.Colors.error,
+            contentColor = PluginOsTokens.Colors.textInverse
         )
     ) {
         Text(text, style = MaterialTheme.typography.labelMedium)
@@ -115,9 +112,9 @@ fun PoDangerButton(
 fun PoTextButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     TextButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = T.minTouchTarget)
+        modifier = modifier.heightIn(min = PluginOsTokens.minTouchTarget)
     ) {
-        Text(text, style = MaterialTheme.typography.labelMedium, color = T.Colors.brand)
+        Text(text, style = MaterialTheme.typography.labelMedium, color = PluginOsTokens.Colors.brand)
     }
 }
 
@@ -127,20 +124,20 @@ enum class BadgeKind { SUCCESS, WARNING, ERROR, INFO, NEUTRAL }
 @Composable
 fun StatusBadge(text: String, kind: BadgeKind, modifier: Modifier = Modifier) {
     val (fg, bg) = when (kind) {
-        BadgeKind.SUCCESS -> T.Colors.success to T.Colors.successSoft
-        BadgeKind.WARNING -> T.Colors.warning to T.Colors.warningSoft
-        BadgeKind.ERROR -> T.Colors.error to T.Colors.errorSoft
-        BadgeKind.INFO -> T.Colors.info to T.Colors.infoSoft
-        BadgeKind.NEUTRAL -> T.Colors.textSecondary to T.Colors.bgSubtle
+        BadgeKind.SUCCESS -> PluginOsTokens.Colors.success to PluginOsTokens.Colors.successSoft
+        BadgeKind.WARNING -> PluginOsTokens.Colors.warning to PluginOsTokens.Colors.warningSoft
+        BadgeKind.ERROR -> PluginOsTokens.Colors.error to PluginOsTokens.Colors.errorSoft
+        BadgeKind.INFO -> PluginOsTokens.Colors.info to PluginOsTokens.Colors.infoSoft
+        BadgeKind.NEUTRAL -> PluginOsTokens.Colors.textSecondary to PluginOsTokens.Colors.bgSubtle
     }
     Row(
         modifier = modifier
-            .background(bg, RoundedCornerShape(T.Radius.xs))
-            .padding(horizontal = T.Space.s2, vertical = T.Space.s1),
+            .background(bg, RoundedCornerShape(PluginOsTokens.Radius.xs))
+            .padding(horizontal = PluginOsTokens.Space.s2, vertical = PluginOsTokens.Space.s1),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(6.dp).background(fg, CircleShape))
-        Spacer(Modifier.width(T.Space.s1))
+        Spacer(Modifier.width(PluginOsTokens.Space.s1))
         Text(text, style = MaterialTheme.typography.bodySmall, color = fg, fontWeight = FontWeight.Medium)
     }
 }
@@ -156,10 +153,10 @@ fun ConfirmDangerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(T.Radius.lg),
-        containerColor = T.Colors.bgSurface,
+        shape = RoundedCornerShape(PluginOsTokens.Radius.lg),
+        containerColor = PluginOsTokens.Colors.bgSurface,
         title = { Text(title, style = MaterialTheme.typography.titleLarge) },
-        text = { Text(body, style = MaterialTheme.typography.bodyMedium, color = T.Colors.textSecondary) },
+        text = { Text(body, style = MaterialTheme.typography.bodyMedium, color = PluginOsTokens.Colors.textSecondary) },
         confirmButton = { PoDangerButton(confirmText, onConfirm) },
         dismissButton = { PoTextButton("取消", onDismiss) }
     )
@@ -175,14 +172,14 @@ fun EmptyState(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.fillMaxWidth().padding(T.Space.s6),
+        modifier = modifier.fillMaxWidth().padding(PluginOsTokens.Space.s6),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(title, style = MaterialTheme.typography.displaySmall, color = T.Colors.textPrimary)
-        Spacer(Modifier.height(T.Space.s3))
-        Text(description, style = MaterialTheme.typography.bodyMedium, color = T.Colors.textSecondary)
-        Spacer(Modifier.height(T.Space.s5))
+        Text(title, style = MaterialTheme.typography.displaySmall, color = PluginOsTokens.Colors.textPrimary)
+        Spacer(Modifier.height(PluginOsTokens.Space.s3))
+        Text(description, style = MaterialTheme.typography.bodyMedium, color = PluginOsTokens.Colors.textSecondary)
+        Spacer(Modifier.height(PluginOsTokens.Space.s5))
         PoPrimaryButton(actionText, onAction)
     }
 }
@@ -191,9 +188,9 @@ fun EmptyState(
 fun SectionHeader(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        modifier = modifier.padding(vertical = T.Space.s2),
+        modifier = modifier.padding(vertical = PluginOsTokens.Space.s2),
         style = MaterialTheme.typography.titleLarge,
-        color = T.Colors.textPrimary
+        color = PluginOsTokens.Colors.textPrimary
     )
 }
 
@@ -212,28 +209,28 @@ fun LabeledTextField(
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
-            modifier = Modifier.fillMaxWidth().heightIn(min = T.minTouchTarget),
+            modifier = Modifier.fillMaxWidth().heightIn(min = PluginOsTokens.minTouchTarget),
             label = { Text(if (required) "$label（必填）" else label) },
             placeholder = if (placeholder.isEmpty()) null else {
-                { Text(placeholder, color = T.Colors.textTertiary) }
+                { Text(placeholder, color = PluginOsTokens.Colors.textTertiary) }
             },
             isError = error != null,
             singleLine = true,
-            shape = RoundedCornerShape(T.Radius.sm),
+            shape = RoundedCornerShape(PluginOsTokens.Radius.sm),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = T.Colors.brand,
-                unfocusedBorderColor = T.Colors.border,
-                errorBorderColor = T.Colors.error,
-                focusedLabelColor = T.Colors.brand,
-                cursorColor = T.Colors.brand
+                focusedBorderColor = PluginOsTokens.Colors.brand,
+                unfocusedBorderColor = PluginOsTokens.Colors.border,
+                errorBorderColor = PluginOsTokens.Colors.error,
+                focusedLabelColor = PluginOsTokens.Colors.brand,
+                cursorColor = PluginOsTokens.Colors.brand
             )
         )
         if (error != null) {
             Text(
                 error,
                 style = MaterialTheme.typography.bodySmall,
-                color = T.Colors.error,
-                modifier = Modifier.padding(top = T.Space.s1, start = T.Space.s1)
+                color = PluginOsTokens.Colors.error,
+                modifier = Modifier.padding(top = PluginOsTokens.Space.s1, start = PluginOsTokens.Space.s1)
             )
         }
     }

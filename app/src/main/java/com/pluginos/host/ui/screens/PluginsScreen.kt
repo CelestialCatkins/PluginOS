@@ -47,9 +47,6 @@ import com.pluginos.shared.capability.Capability
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-private val T = PluginOsTokens
-
 /**
  * 插件管理（《界面设计》§4.3）：
  * 导入入口固定可见；列表整行可点 ≥48dp；导入失败给出具体原因；
@@ -82,9 +79,9 @@ fun PluginsScreen(core: HostCore, onDetail: (String) -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = T.Space.s4)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = PluginOsTokens.Space.s4)) {
         Row(
-            Modifier.fillMaxWidth().padding(vertical = T.Space.s3),
+            Modifier.fillMaxWidth().padding(vertical = PluginOsTokens.Space.s3),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("插件管理", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
@@ -98,9 +95,9 @@ fun PluginsScreen(core: HostCore, onDetail: (String) -> Unit) {
         Text(
             "插件完全离线导入，加载前强制校验签名哈希；请不要导入来源不明的插件包。",
             style = MaterialTheme.typography.bodySmall,
-            color = T.Colors.textSecondary
+            color = PluginOsTokens.Colors.textSecondary
         )
-        Spacer(Modifier.height(T.Space.s4))
+        Spacer(Modifier.height(PluginOsTokens.Space.s4))
 
         if (plugins.isEmpty()) {
             EmptyState(
@@ -110,11 +107,11 @@ fun PluginsScreen(core: HostCore, onDetail: (String) -> Unit) {
                 onAction = { importLauncher.launch(arrayOf("application/zip", "application/octet-stream")) }
             )
         } else {
-            LazyColumn(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(T.Space.s3)) {
+            LazyColumn(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(PluginOsTokens.Space.s3)) {
                 items(plugins, key = { it.id }) { p ->
                     PluginCard(plugin = p, onClick = { onDetail(p.id) })
                 }
-                item { Spacer(Modifier.height(T.Space.s5)) }
+                item { Spacer(Modifier.height(PluginOsTokens.Space.s5)) }
             }
         }
     }
@@ -137,9 +134,9 @@ fun PluginDetailSheet(core: HostCore, pluginId: String, onDismiss: () -> Unit) {
     var confirmUninstall by remember { mutableStateOf(false) }
     val revoked = core.tokens.isRevoked(pluginId)
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = T.Colors.bgSurface) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = PluginOsTokens.Colors.bgSurface) {
         Column(
-            Modifier.padding(horizontal = T.Space.s4).verticalScroll(rememberScrollState())
+            Modifier.padding(horizontal = PluginOsTokens.Space.s4).verticalScroll(rememberScrollState())
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -147,17 +144,17 @@ fun PluginDetailSheet(core: HostCore, pluginId: String, onDismiss: () -> Unit) {
                     Text(
                         "${plugin.id} · v${plugin.version}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = T.Colors.textSecondary
+                        color = PluginOsTokens.Colors.textSecondary
                     )
                 }
                 val (label, kind) = plugin.status.badge()
                 StatusBadge(label, kind)
             }
             if (plugin.statusDetail.isNotEmpty()) {
-                Spacer(Modifier.height(T.Space.s2))
-                Text(plugin.statusDetail, style = MaterialTheme.typography.bodyMedium, color = T.Colors.error)
+                Spacer(Modifier.height(PluginOsTokens.Space.s2))
+                Text(plugin.statusDetail, style = MaterialTheme.typography.bodyMedium, color = PluginOsTokens.Colors.error)
             }
-            Spacer(Modifier.height(T.Space.s4))
+            Spacer(Modifier.height(PluginOsTokens.Space.s4))
 
             // 常规操作
             Row {
@@ -172,7 +169,7 @@ fun PluginDetailSheet(core: HostCore, pluginId: String, onDismiss: () -> Unit) {
                         core.messages.tryEmit("已启用 ${plugin.name}")
                     })
                 }
-                Spacer(Modifier.width(T.Space.s3))
+                Spacer(Modifier.width(PluginOsTokens.Space.s3))
                 if (!revoked && plugin.enabled && !core.isRunning(pluginId)) {
                     PoPrimaryButton("运行插件", {
                         core.runPlugin(pluginId)
@@ -181,13 +178,13 @@ fun PluginDetailSheet(core: HostCore, pluginId: String, onDismiss: () -> Unit) {
                 }
             }
 
-            Spacer(Modifier.height(T.Space.s5))
+            Spacer(Modifier.height(PluginOsTokens.Space.s5))
             SectionHeader("能力授权")
             if (plugin.capabilities.isEmpty()) {
                 Text(
                     "该插件未声明任何能力。",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = T.Colors.textSecondary
+                    color = PluginOsTokens.Colors.textSecondary
                 )
             }
             plugin.capabilities.forEach { capId ->
@@ -208,45 +205,45 @@ fun PluginDetailSheet(core: HostCore, pluginId: String, onDismiss: () -> Unit) {
             // 鉴权失败记录（时间倒序）
             val failures = core.audit.of(pluginId)
             if (failures.isNotEmpty()) {
-                Spacer(Modifier.height(T.Space.s5))
+                Spacer(Modifier.height(PluginOsTokens.Space.s5))
                 SectionHeader("鉴权失败记录")
                 failures.take(10).forEach { f ->
                     Text(
                         "${formatTime(f.time)} · ${f.reason} · 下一步：检查能力声明与授权，或重新授权",
                         style = MaterialTheme.typography.bodySmall,
-                        color = T.Colors.textSecondary,
-                        modifier = Modifier.padding(vertical = T.Space.s1)
+                        color = PluginOsTokens.Colors.textSecondary,
+                        modifier = Modifier.padding(vertical = PluginOsTokens.Space.s1)
                     )
                 }
             }
 
             // ---- 高风险操作：单独分组置底，error 语义色（门禁 12.4-7）----
-            Spacer(Modifier.height(T.Space.s5))
+            Spacer(Modifier.height(PluginOsTokens.Space.s5))
             Text(
                 "危险操作",
                 style = MaterialTheme.typography.titleLarge,
-                color = T.Colors.error
+                color = PluginOsTokens.Colors.error
             )
-            Spacer(Modifier.height(T.Space.s2))
+            Spacer(Modifier.height(PluginOsTokens.Space.s2))
             if (revoked) {
                 Text(
                     "token 已吊销：${core.tokens.revokeReason(pluginId) ?: "用户手动吊销"}。确认可信后可重新授权。",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = T.Colors.error
+                    color = PluginOsTokens.Colors.error
                 )
-                Spacer(Modifier.height(T.Space.s2))
+                Spacer(Modifier.height(PluginOsTokens.Space.s2))
                 PoPrimaryButton("重新授权", {
                     core.plugins.reauthorize(pluginId)
                     core.gateway.resetFailures(pluginId)
                     core.messages.tryEmit("已重新签发 token，请重新选择允许的能力")
                 })
-                Spacer(Modifier.height(T.Space.s3))
+                Spacer(Modifier.height(PluginOsTokens.Space.s3))
             } else {
                 PoDangerButton("吊销 Token", { confirmRevoke = true }, Modifier.fillMaxWidth())
-                Spacer(Modifier.height(T.Space.s3))
+                Spacer(Modifier.height(PluginOsTokens.Space.s3))
             }
             PoDangerButton("卸载并清除数据", { confirmUninstall = true }, Modifier.fillMaxWidth())
-            Spacer(Modifier.height(T.Space.s6))
+            Spacer(Modifier.height(PluginOsTokens.Space.s6))
         }
     }
 
@@ -282,18 +279,18 @@ fun PluginDetailSheet(core: HostCore, pluginId: String, onDismiss: () -> Unit) {
 @Composable
 fun CapabilityRow(label: String, description: String, checked: Boolean, onToggle: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().padding(vertical = T.Space.s2),
+        Modifier.fillMaxWidth().padding(vertical = PluginOsTokens.Space.s2),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
             Text(label, style = MaterialTheme.typography.bodyLarge)
-            Text(description, style = MaterialTheme.typography.bodySmall, color = T.Colors.textSecondary)
+            Text(description, style = MaterialTheme.typography.bodySmall, color = PluginOsTokens.Colors.textSecondary)
         }
-        Spacer(Modifier.width(T.Space.s3))
+        Spacer(Modifier.width(PluginOsTokens.Space.s3))
         Switch(
             checked = checked,
             onCheckedChange = onToggle,
-            colors = SwitchDefaults.colors(checkedTrackColor = T.Colors.brand)
+            colors = SwitchDefaults.colors(checkedTrackColor = PluginOsTokens.Colors.brand)
         )
     }
 }
