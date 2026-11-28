@@ -59,6 +59,8 @@ bash tools/wasm-precompile/fetch_wamr.sh
 
 产物为 debug 签名，仅用于测试与体验；正式分发请配置自己的 release keystore。
 
+已构建版本可直接从 [Releases](https://github.com/CelestialCatkins/PluginOS/releases/tag/v1.0.0) 下载。
+
 ## 示例插件
 
 ```bash
@@ -93,7 +95,7 @@ python3 ../tools/plugin-pack/pack_plugin.py . -o demo-plugin.zip
 
 ## 已知边界（诚实声明）
 
-1. 本仓库为源码交付，未在真机编译验证；首次构建请按上文配置 SDK/NDK。
+1. 本仓库已通过 GitHub Actions 云端编译验证；debug APK 见 [Releases](https://github.com/CelestialCatkins/PluginOS/releases)。WAMR 原生模式仍需本地 NDK 环境。
 2. 默认 Stub 运行时不执行 wasm 逻辑；验收 §10-1/8 的完整链路需启用 WAMR 构建。
 3. WAMR AOT 产物由开发机 wamrc 离线生成（设备端不做 AOT 编译），
    未命中缓存时回退快速解释器，仍受 64MB / 200ms 约束。
